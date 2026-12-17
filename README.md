@@ -21,3 +21,7 @@
 ## vuex 状态管理插件
 
 ## other 其他零碎的知识
+
+## luckysheet 模块化引入
+- [luckysheet-vue-demo](luckysheet-vue-demo/) —— Vue 组件里用 ES Module 引入 luckysheet 及全部依赖，`index.html` 不需要 link/script 标签。
+- 旧版 link/script 方式示例见 [test/Luckysheet.html](test/Luckysheet.html)。
