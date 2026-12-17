@@ -66,8 +66,11 @@ export default {
       this.output = JSON.stringify(luckySheet.getRange(), null, 2)
     },
     appendRow () {
-      luckySheet.addRow(2, 1)
-      luckySheet.setCellValue(2, 0, { v: '新增行' })
+      // luckysheet 没有 addRow；公开 API 是 insertRow(index, { number })
+      const row = luckySheet.getSheetData().length
+      luckySheet.insertRow(row, { number: 1 })
+      luckySheet.setCellValue(row, 0, { v: '新增行' })
+      this.output = `已在第 ${row + 1} 行追加一行`
     },
     clear () {
       luckySheet.destroy()
